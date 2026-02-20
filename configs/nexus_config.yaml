@@ -1,0 +1,69 @@
+# =============================================================================
+# NEXUS Configuration
+# All settings have sensible defaults. Customize as needed.
+# =============================================================================
+
+llm:
+  provider: ollama
+  base_url: http://localhost:11434
+  primary_model: qwen2.5:72b
+  fast_model: qwen2.5:7b
+  reasoning_model: deepseek-r1:70b
+  temperature: 0.7
+  max_context: 8192
+  timeout: 120
+  max_retries: 3
+
+search:
+  url: http://localhost:8888
+  default_engines:
+    - google
+    - duckduckgo
+    - brave
+    - bing
+  max_results: 10
+  timeout: 30
+  rate_limit: 1.0
+
+scraping:
+  method: jina
+  jina_url: https://r.jina.ai
+  max_length: 50000
+  timeout: 30
+  respect_robots_txt: true
+
+knowledge_base:
+  persist_dir: ./data/knowledge_base
+  collection_name: nexus_research
+
+research:
+  default_depth: standard
+  max_sources: 20
+  max_pages_per_source: 5
+  enable_multi_language: false
+
+alert:
+  check_interval: 3600
+  notification_methods:
+    - console
+
+router:
+  model_map:
+    SEARCH_QUERY: fast
+    DEEP_REASONING: reasoning
+    DATA_ANALYSIS: reasoning
+    REPORT_WRITING: primary
+    CODE_EXECUTION: primary
+    FACT_CHECK: reasoning
+    TRANSLATION: fast
+    CLASSIFICATION: fast
+    SUMMARIZATION: primary
+  fallback_model: primary
+
+output:
+  default_format: markdown
+  save_dir: ./output
+
+privacy:
+  opsec_mode: false
+  no_telemetry: true

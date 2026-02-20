@@ -1,0 +1,27 @@
+# Executive Briefing: {{ title | default('Research Summary') }}
+
+**Date**: {{ date | default('N/A') }}
+**Confidence**: {{ confidence | default('MEDIUM') }}
+
+---
+
+## Bottom Line
+
+{{ bluf | default(summary | default('Key findings pending.')) }}
+
+## Key Findings
+
+{% for point in key_points | default([]) %}
+- {{ point }}
+{% endfor %}
+
+## Risk Assessment
+
+{{ risk | default('Risk assessment pending further analysis.') }}
+
+## Recommended Action
+
+{{ action | default('Review findings and determine next steps.') }}
+
+---
+*Briefing prepared by NEXUS v4.0*

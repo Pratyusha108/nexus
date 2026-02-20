@@ -1,0 +1,62 @@
+services:
+  # Local LLM Runtime
+  ollama:
+    image: ollama/ollama:latest
+    container_name: nexus-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  # Private Meta-Search Engine
+  searxng:
+    image: searxng/searxng:latest
+    container_name: nexus-searxng
+    ports:
+      - "8888:8080"
+    volumes:
+      - ./configs/searxng:/etc/searxng
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8888/
+    restart: unless-stopped
+
+  # Agent Web Interface
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: nexus-webui
+    ports:
+      - "3000:8080"
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - ENABLE_WEB_SEARCH=true
+      - WEB_SEARCH_ENGINE=searxng
+      - SEARXNG_QUERY_URL=http://searxng:8080/search?q=<query>&format=json
+    volumes:
+      - webui_data:/app/backend/data
+    depends_on:
+      - ollama
+      - searxng
+    restart: unless-stopped
+
+  # Vector Database for Research Memory
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: nexus-chromadb
+    ports:
+      - "8001:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    restart: unless-stopped
+
+volumes:
+  ollama_data:
+  webui_data:
+  chroma_data:

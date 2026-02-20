@@ -1,0 +1,15 @@
+**Subject**: Research Summary — {{ title | default('Topic') }}
+
+Hi,
+
+I've completed research on "{{ title | default('the requested topic') }}". Here's a brief summary:
+
+{{ summary | default('Findings are available in the attached report.') }}
+
+**Key Takeaway**: {{ key_takeaway | default('Please review the attached report for details.') }}
+
+**Next Steps**: {{ next_steps | default('Further investigation recommended in areas with low confidence.') }}
+
+The full report includes {{ source_count | default('multiple') }} sources and detailed analysis.
+
+Best regards

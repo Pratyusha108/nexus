@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus-research"
+version = "4.0.0"
+description = "Local AI Research Agent — Commercial-grade AI research. Zero API costs. Full privacy."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "NEXUS Contributors"},
+]
+keywords = ["ai", "research", "agent", "ollama", "local-llm", "searxng"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "click>=8.1.0",
+    "rich>=13.0.0",
+    "pyyaml>=6.0",
+    "chromadb>=0.4.0",
+    "requests>=2.31.0",
+    "httpx>=0.25.0",
+    "feedparser>=6.0.0",
+    "schedule>=1.2.0",
+    "jinja2>=3.1.0",
+    "pydantic>=2.0.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=4.9.0",
+    "python-dateutil>=2.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+nexus = "nexus.cli:cli"
+
+[project.urls]
+Homepage = "https://github.com/nexus-research/nexus"
+Documentation = "https://github.com/nexus-research/nexus/tree/main/docs"
+Repository = "https://github.com/nexus-research/nexus"
+Issues = "https://github.com/nexus-research/nexus/issues"
+
+[tool.setuptools.packages.find]
+include = ["nexus*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: marks tests that require live services (deselect with '-m \"not integration\"')",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
